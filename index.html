@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #ff4d6d; /* Solid fall-back color */
+            background: linear-gradient(-45deg, #ff4d6d, #ff758f, #c9184a);
+            font-family: sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 250px;
+            z-index: 10;
+        }
+
+        h1 { color: #c9184a; margin-top: 0; }
+        p { color: #333; font-weight: bold; }
+
+        #yes {
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        #no {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            border-radius: 10px;
+            position: fixed; /* Makes it float over EVERYTHING */
+            top: 60%; /* Starting position */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 999;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="main-card">
+        <h1>Hey Guggu ❤️</h1>
+        <p>Will you go out on Valentine's with me?</p>
+        <button id="yes" onclick="sayYes()">YES</button>
+    </div>
+
+    <button id="no" onmouseover="moveNo()" ontouchstart="moveNo()">No</button>
+
+    <script>
+        function moveNo() {
+            const btn = document.getElementById('no');
+            // Generate random position within the screen
+            const maxX = window.innerWidth - btn.offsetWidth;
+            const maxY = window.innerHeight - btn.offsetHeight;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            btn.style.transform = 'none'; // Remove the centering transform
+        }
+
+        function sayYes() {
+            document.getElementById('main-card').innerHTML = `
+                <h1 style="font-size: 50px;">🥰</h1>
+                <h1>YAYYYY!</h1>
+                <p>You just made my day!</p>
+            `;
+            document.getElementById('no').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
